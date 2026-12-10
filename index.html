@@ -42,10 +42,10 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
   .brand{font-family:var(--font-display);font-weight:900;font-size:21px;letter-spacing:-.01em;color:var(--text);display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;flex-shrink:0}
   .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 12px var(--go);animation:pulse 2.6s var(--ease) infinite}
-  .brand .pre{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:var(--dev);border:1px solid rgba(243,177,63,.4);border-radius:4px;padding:2px 6px;text-transform:uppercase;margin-left:4px}
   @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 12px var(--go)}50%{opacity:.5;box-shadow:0 0 4px var(--go)}}
   .tabs{display:flex;gap:3px;list-style:none;overflow-x:auto}
   .tab{font-family:var(--font-body);font-size:13.5px;font-weight:500;color:var(--text-2);text-decoration:none;padding:8px 13px;border-radius:7px;white-space:nowrap;transition:all .18s var(--ease);position:relative;cursor:pointer;background:transparent;border:1px solid transparent}
+  .account{flex-shrink:0}
   .tab:hover{color:var(--text);background:var(--surface)}
   .tab.active{color:var(--text);background:var(--surface);border-color:var(--line-strong)}
   .tab.active::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--go);border-radius:2px;box-shadow:0 0 8px var(--go)}
@@ -209,7 +209,7 @@
   @media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}.brand .dot{animation:none}.page.active{animation:none}.cmd .ccar{animation:none}}
 
   @media(max-width:920px){.hero-grid,.platform-grid{grid-template-columns:1fr;gap:44px}.feat-strip,.cardgrid{grid-template-columns:1fr}}
-  @media(max-width:560px){.wrap{padding:0 18px}section{padding:64px 0}.modules-grid{grid-template-columns:1fr}.nav{height:auto;flex-direction:column;align-items:stretch;padding:12px 0;gap:10px}.contact-box{padding:40px 24px}}
+  @media(max-width:560px){.wrap{padding:0 18px}section{padding:64px 0}.modules-grid{grid-template-columns:1fr}.nav{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}.tabs{order:1;width:100%}.contact-box{padding:40px 24px}}
 </style>
 </head>
 <body>
@@ -217,15 +217,16 @@
 <header>
   <div class="wrap">
     <nav class="nav">
-      <a class="brand" href="#top"><span class="dot"></span>QGO<span class="pre">Beta</span></a>
+      <a class="brand" href="#top"><span class="dot"></span>QGO</a>
       <ul class="tabs">
         <li><a class="tab" href="#what">What it does</a></li>
-        <li><a class="tab" href="#download">Download</a></li>
+        <li><a class="tab" href="https://get.qgo.show/">Download</a></li>
         <li><a class="tab" href="#pricing">Pricing</a></li>
         <li><a class="tab" href="#platform">Platform</a></li>
         <li><a class="tab" href="#help">Help</a></li>
         <li><a class="tab" href="#contact">Contact</a></li>
       </ul>
+      <a class="tab account" href="https://get.qgo.show/account/">Account</a>
     </nav>
   </div>
 </header>
@@ -241,7 +242,7 @@
         <p class="lede reveal d3">QGO is a macOS cue-list workspace for theatre and concert work. Write your show once — your lighting console (ETC Eos, grandMA3) and audio timeline (REAPER) follow the same cues, from one table, in sync.</p>
         <div class="badge reveal d3"><span class="tick">&#9656;</span> Audio playback powered by <b>REAPER</b></div>
         <div class="btn-row reveal d4">
-          <a class="btn btn-go" href="#download">Download</a>
+          <a class="btn btn-go" href="https://get.qgo.show/">Download</a>
           <a class="btn btn-ghost" href="#pricing">Pricing</a>
           <span class="tc-chip mono" id="tc">01:00:00:00</span>
         </div>
@@ -293,20 +294,6 @@
         <p>Every Send is read back and confirmed; a live edit counts as sent until the console answers. If a cue didn&rsquo;t land, QGO says so — precisely which one and why. No green checkmarks over a broken sync.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="download">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Download</span>
-      <h3>QGo 1.0 Beta</h3>
-    </div>
-    <p class="lede">The public beta for macOS is out — signed, notarized, one download. Leave your name and email, confirm the link we send you, and the download starts.</p>
-    <p style="margin-top:18px"><span class="status now">Beta 2 · available</span></p>
-    <p style="margin-top:22px"><a class="btn btn-go" href="https://get.qgo.show/">Get QGo 1.0 Beta</a></p>
-    <p style="margin-top:22px;color:var(--text-2)">No license is needed to download QGo or use its free features. Testing a console module (Eos, grandMA3, grandMA2)? Tick it on the download form — we review requests personally and email your serial. Questions: <a href="mailto:hello@qgo.show?subject=QGo%20beta">hello@qgo.show</a>.</p>
-    <p style="margin-top:26px;font-family:var(--font-mono);font-size:12px;color:var(--text-3)">Requirements: macOS &middot; REAPER (free to try) for audio &middot; ETC Eos, grandMA3 or grandMA2 optional, for console sync</p>
   </div>
 </section>
 
@@ -371,7 +358,7 @@
       <span class="eyebrow">Help</span>
       <h3>Learn QGO</h3>
     </div>
-    <p class="lede">The user manual is being written alongside the beta. Until it ships, questions go straight to a human: <a href="mailto:hello@qgo.show">hello@qgo.show</a>.</p>
+    <p class="lede">While the user manual is in development, questions go straight to a human: <a href="mailto:hello@qgo.show">hello@qgo.show</a>.</p>
     
   </div>
 </section>
@@ -394,7 +381,7 @@
       <div class="footer-tag"><span>Cue.</span><span class="seq">&middot;</span><span>Go.</span><span class="seq">&middot;</span><span>Show.</span></div>
     </div>
     <div class="footer-meta">
-      <span>&copy; QGO. Beta.</span>
+      <span>&copy; QGO.</span>
       <a href="mailto:hello@qgo.show">hello@qgo.show</a>
       <a href="/requisites.html">Реквизиты</a>
     </div>
